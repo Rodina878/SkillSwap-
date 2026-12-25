@@ -139,6 +139,25 @@ let saveSkills = async (req, res) => {
 
   res.status(200).json({ message: "success", data: user });
 };
+let getMe = async (req, res) => {
+  let user = await userModel.findById(req.user.id);
+  if (!user) throw new ApiError("user not found", 404);
+  res.status(200).json({ message: "success", data: user });
+};
 
+let getMatches = async (req, res) => {
+  let me = await userModel.findById(req.user.id);
+  if (!me) throw new ApiError("user not found", 404);
+  let { skill } = req.query;
 
-module.exports = { saveUser, login, forgotPassword, verifyOtp, resetPassword, saveSkills };
+  let users = await userModel
+    .find({
+      _id: { $ne: me._id },
+      skillsOffered: typeof skill === "string" ? skill : { $in: me.skillsWanted },
+      skillsWanted: { $in: me.skillsOffered },
+    })
+    .select("firstName lastName skillsOffered skillsWanted");
+
+  res.status(200).json({ message: "success", data: users });
+};
+module.exports = { saveUser, login, forgotPassword, verifyOtp, resetPassword, saveSkills, getMe, getMatches };
