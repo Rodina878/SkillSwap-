@@ -1,0 +1,25 @@
+.page {
+  background: url('/background.png') center / cover no-repeat;
+  color: #0b4a26;
+}
+.box {
+  width: min(1100px, 100%);
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  padding: 12px;
+  border: 1px solid #d8e2da;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.option:has(input:checked) {
+  border-color: #227c45;
+  background: #edf9f0;
+}
+.option .form-check-input {
+  margin: 0;
+  flex-shrink: 0;
+}

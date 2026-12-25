@@ -1,0 +1,47 @@
+<main class="page min-vh-100 d-flex align-items-center justify-content-center p-3">
+  <div class="box bg-white shadow-lg rounded-5 p-4">
+    <div class="text-center">
+      <div class="fw-bold text-success fs-4">🌱 SkillSwap</div>
+      <h1 class="fw-bold">Initial Assessment</h1>
+      <p>Tell us about your skills and what you want to learn</p>
+    </div>
+
+    <div class="row g-4">
+      @for (g of groups; track g.title) {
+        <section class="col-lg-6">
+          <h5 class="fw-bold"><i class="fa-solid {{ g.icon }} text-success me-2"></i>{{ g.title }}</h5>
+          <p>{{ g.hint }}</p>
+          <div class="row g-2">
+            @for (option of g.options; track option.name) {
+              <div class="col-sm-6">
+                <label class="option">
+                  <input type="checkbox" class="form-check-input" [checked]="g.selected.has(option.name)"
+                    (change)="toggle(g.selected, option.name)" />
+                  <i class="fa-solid {{ option.icon }} text-success"></i>
+                  {{ option.name }}
+                </label>
+              </div>
+            }
+            <div class="col-12">
+              <div class="option">
+                <input type="checkbox" class="form-check-input" aria-label="Other"
+                  [checked]="g.hasOther" (change)="g.hasOther = !g.hasOther" />
+                <i class="fa-solid fa-ellipsis text-success"></i> Other
+                <input class="form-control" maxlength="50" placeholder="Specify..." aria-label="Specify other"
+                  [disabled]="!g.hasOther" (input)="g.other = $any($event.target).value" />
+              </div>
+            </div>
+          </div>
+        </section>
+      }
+    </div>
+
+    <div class="text-center mt-4">
+      @if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+      <button class="btn btn-success btn-lg rounded-pill px-5" (click)="save()" [disabled]="loading()">
+        {{ loading() ? 'Saving...' : 'Continue →' }}
+      </button>
+      <a routerLink="/login" class="link-success d-block mt-2">Skip for now</a>
+    </div>
+  </div>
+</main>
