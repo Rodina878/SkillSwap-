@@ -1,2 +1,16 @@
 /* @import "../node_modules/bootstrap/dist/css/bootstrap.min.css"; */
 @import "bootstrap/dist/css/bootstrap.min.css";
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 24px;
+  padding: 12px;
+  min-height: 100vh;
+  background: #f3fdf5;
+  color: #0b2e1a;
+}
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,15 @@
+<div class="layout">
+  <app-navbar />
+  <main>
+    <h2 class="fw-bold my-3">Mutual Matches {{ skill }}</h2>
+    @for (u of users(); track u._id) {
+      <div class="card p-3 mb-3">
+        <h5>{{ u.firstName }} {{ u.lastName }}</h5>
+        <div>Teaches: {{ u.skillsOffered.join(', ') }}</div>
+        <div>Wants: {{ u.skillsWanted.join(', ') }}</div>
+      </div>
+    } @empty {
+      <p>{{ users() ? 'No matches yet.' : 'Loading...' }}</p>
+    }
+  </main>
+</div>

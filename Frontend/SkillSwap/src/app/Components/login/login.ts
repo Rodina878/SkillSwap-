@@ -3,7 +3,7 @@ import { FormBuilder, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { finalize } from 'rxjs';
 import { Auth } from '../../Services/auth';
-
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-login',
   standalone: false,
@@ -13,7 +13,7 @@ import { Auth } from '../../Services/auth';
 export class Login {
   private fb = inject(FormBuilder);
   private auth = inject(Auth);
-
+  private router = inject(Router);
   loading = signal(false);
   success = signal('');
   error = signal('');
@@ -44,7 +44,7 @@ export class Login {
       .subscribe({
         next: (res) => {
           localStorage.setItem('token', res.data.token);
-          this.success.set('Logged in successfully');
+          this.router.navigate(['/home']);
         },
         error: (err: HttpErrorResponse) =>
           this.error.set(err.error?.data ?? 'Cannot reach the server. Please try again.'),

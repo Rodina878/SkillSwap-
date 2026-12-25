@@ -1,0 +1,44 @@
+:host {
+  display: block;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 12px;
+  height: calc(100vh - 24px);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: #0b2e1a;
+  text-decoration: none;
+  text-align: left;
+}
+.item i {
+  width: 22px;
+  color: #13783f;
+  font-size: 1.15rem;
+  text-align: center;
+}
+.active {
+  background: #dcf5e1;
+  font-weight: 700;
+}
+
+.leaves {
+  flex: 1;
+  min-height: 0;
+  margin: 0 -16px -16px;
+  background: url('/leavesnav.png') no-repeat left -11px bottom -16px / 262px;
+}

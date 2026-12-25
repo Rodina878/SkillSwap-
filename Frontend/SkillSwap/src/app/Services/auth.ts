@@ -30,11 +30,15 @@ export class Auth {
     });
   }
 
-  saveSkills(skillsOffered: string[], skillsWanted: string[]) {
-  return this.http.put(
-    'http://localhost:5000/api/auth/skills',
-    { skillsOffered, skillsWanted },
-    { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } },
-  );
+ getMe() {
+  return this.http.get<{ data: any }>('http://localhost:5000/api/auth/me');
+}
+
+saveSkills(skillsOffered: string[], skillsWanted: string[]) {
+  return this.http.put('http://localhost:5000/api/auth/skills', { skillsOffered, skillsWanted });
+}
+getMatches(skill: string) {
+  return this.http.get<{ data: any[] }>('http://localhost:5000/api/auth/matches',
+    { params: skill ? { skill } : {} });
 }
 }

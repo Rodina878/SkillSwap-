@@ -15,7 +15,6 @@
 import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { ReactiveFormsModule } from '@angular/forms';
-import { provideHttpClient } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { Signup } from './Components/signup/signup';
@@ -24,11 +23,31 @@ import { ForgotPassword } from './Components/forgot-password/forgot-password';
 import { VerifyOtp } from './Components/verify-otp/verify-otp';
 import { ResetPassword } from './Components/reset-password/reset-password';
 import { Assessment } from './Components/assessment/assessment';
-
+import { Navbar } from './Components/navbar/navbar';
+import { Home } from './Components/home/home';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { authInterceptor } from './Interceptors/auth-interceptor';
+import { Placeholder } from './Components/placeholder/placeholder';
+import { Matching } from './Components/matching/matching';
 @NgModule({
-  declarations: [App, Signup, Login, ForgotPassword, VerifyOtp, ResetPassword, Assessment],
+  declarations: [
+    App,
+    Signup,
+    Login,
+    ForgotPassword,
+    VerifyOtp,
+    ResetPassword,
+    Assessment,
+    Navbar,
+    Home,
+    Placeholder,
+    Matching,
+  ],
   imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule],
-  providers: [provideBrowserGlobalErrorListeners(), provideHttpClient()],
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideHttpClient(withInterceptors([authInterceptor])),
+  ],
   bootstrap: [App],
 })
 export class AppModule {}

@@ -1,0 +1,84 @@
+<div class="layout">
+    <app-navbar />
+
+    <main>
+        <div class="d-flex align-items-center gap-3 mb-3">
+            <input class="form-control rounded-pill w-50 me-auto" placeholder="Search for skills..."
+                aria-label="Search for skills" (input)="search.set($any($event.target).value)" />
+            <a routerLink="/notifications" class="text-success fs-4" aria-label="Notifications"><i
+                    class="fa-regular fa-bell"></i></a>
+            <div class="position-relative">
+                <button class="btn d-flex align-items-center gap-2" (click)="menu = !menu">
+                    <i class="fa-solid fa-circle-user fs-2 text-success"></i>
+                    <b>{{ user()?.firstName }}</b>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                @if (menu) {
+                <div class="dropdown-menu dropdown-menu-end show end-0">
+                    <a class="dropdown-item" routerLink="/profile">My Profile</a>
+                    <a class="dropdown-item" routerLink="/settings">Settings</a>
+                </div>
+                }
+            </div>
+        </div>
+        <h1 class="fw-bold mb-0">Hello, {{ user()?.firstName }}! 👋</h1>
+        <p class="text-secondary">Let's keep learning together!</p>
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="box stat"><i class="fa-solid fa-book-open"></i>
+                    <div>Skills Shared<b>{{ user()?.skillsOffered?.length ?? 0 }}</b></div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="box stat"><i class="fa-solid fa-user-group"></i>
+                    <div>Connections<b>0</b></div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="box stat"><i class="fa-solid fa-right-left"></i>
+                    <div>Successful Exchanges<b>0</b></div>
+                </div>
+            </div>
+        </div>
+
+        <h4 class="fw-bold">Popular Skills</h4>
+        <div class="row g-3 mb-4">
+            @for (skill of filtered(); track skill.name) {
+            <div class="col-sm-6 col-xl-3">
+                <a class="box d-block p-2 text-decoration-none text-dark" routerLink="/matching"
+                    [queryParams]="{ skill: skill.name }">
+                    <img [src]="skill.image" [alt]="skill.name" class="skill-img rounded-3" />
+                    <h6 class="fw-bold mt-2">{{ skill.name }}</h6>
+                    <small class="text-secondary"><i class="fa-solid fa-user-group text-success me-1"></i>{{
+                        skill.people }} people</small>
+                </a>
+            </div>
+            } @empty { <p>No skills found.</p> }
+        </div>
+
+        <div class="row g-3">
+            <div class="col-lg-6">
+                <div class="box p-3 h-100">
+                    <h5 class="fw-bold">Recent Activity</h5>
+                    @for (a of activities; track a.text) {
+                    <div class="d-flex gap-3 py-2 border-bottom">
+                        <i class="fa-solid {{ a.icon }} text-success"></i>
+                        <span class="flex-grow-1">{{ a.text }}</span>
+                        <small class="text-secondary">{{ a.time }}</small>
+                    </div>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="box grow h-100 d-flex align-items-center gap-3 p-3">
+                    <img src="home/trophy.jpg" alt="" width="160" class="rounded-4" />
+                    <div>
+                        <h4 class="fw-bold">Grow Together!</h4>
+                        <p>Share skills, learn more, and achieve your goals.</p>
+                        <button class="btn btn-success rounded-pill px-4">Start Exploring →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
