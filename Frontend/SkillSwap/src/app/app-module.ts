@@ -29,6 +29,9 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from './Interceptors/auth-interceptor';
 import { Placeholder } from './Components/placeholder/placeholder';
 import { Matching } from './Components/matching/matching';
+import { BrowseSkills } from './Components/browse-skills/browse-skills';
+import { SkillMembers } from './Components/skill-members/skill-members';
+import { MemberProfile } from './Components/member-profile/member-profile';
 @NgModule({
   declarations: [
     App,
@@ -42,6 +45,9 @@ import { Matching } from './Components/matching/matching';
     Home,
     Placeholder,
     Matching,
+    BrowseSkills,
+    SkillMembers,
+    MemberProfile,
   ],
   imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule],
   providers: [

@@ -1,0 +1,71 @@
+<div class="page d-flex">
+  <aside class="side bg-white rounded-4 shadow-sm m-2 p-3 d-none d-lg-block">
+    <h4 class="brand fw-bold mb-4">🌱 SkillSwap</h4>
+
+    @for (m of menu; track m.name) {
+      <a class="item" [class.active]="m.link === '/skills'" [routerLink]="m.link">
+        <i class="bi bi-{{ m.icon }}"></i> {{ m.name }}
+      </a>
+    }
+  </aside>
+
+  <main class="flex-grow-1 p-4">
+    <h1 class="brand fw-bold mb-1">Browse Skills</h1>
+
+    <p class="text-muted">
+      Discover new skills, filter by categories, and find members to swap with.
+    </p>
+
+    <input
+      class="form-control mb-3"
+      (input)="search = $any($event.target).value"
+      placeholder="Search skills, topics, or software..."
+    />
+
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      @for (c of categories; track c) {
+        <button class="chip" [class.active]="selected === c" (click)="selected = c">
+          {{ c }}
+        </button>
+      }
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3">
+      @for (s of filtered; track s.id) {
+        <div class="col">
+          <div class="card h-100 shadow-sm border-0 rounded-3 overflow-hidden">
+            <img [src]="'/images/' + s.image + '.jpg'" class="cover" [alt]="s.name" />
+
+            <div class="card-body p-2">
+              <h6 class="fw-bold">{{ s.name }}</h6>
+
+              <div class="small text-muted">
+                <div><i class="bi bi-people"></i> 12 active swappers</div>
+                <div><i class="bi bi-star-fill text-warning"></i> 4.9 (48 reviews)</div>
+                <div><i class="bi bi-bar-chart"></i> Level: All Levels</div>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mt-2">
+                <span class="small text-muted">
+                  <img
+                    src="/SkillSwap-/Frontend/public/images/avatars.jpg"
+                    height="22"
+                    alt="Avatar"
+                  />
+                  +15 more
+                </span>
+
+                <a class="btn btn-success btn-sm" [routerLink]="['/skills', s.id]">
+                  Explore Skill
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <p class="text-muted">No skills found.</p>
+      }
+    </div>
+  </main>
+</div>
+```

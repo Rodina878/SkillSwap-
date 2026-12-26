@@ -1,0 +1,89 @@
+
+<div class="container py-5">
+
+  <div class="mb-4">
+    <h2>Find Your Learning Partner</h2>
+    <p class="text-muted">
+      Discover people who can teach you this skill and exchange knowledge.
+    </p>
+  </div>
+
+  @if (members.length > 0) {
+
+    <div class="row g-4">
+
+      @for (member of members; track member.id) {
+
+        <div class="col-md-6 col-lg-4">
+
+          <div class="card h-100 shadow-sm border-0 p-3">
+
+            <div class="card-body">
+
+              <div class="d-flex justify-content-between mb-3">
+
+                <div class="rounded-circle bg-light p-3">
+                  <i class="bi bi-person fs-3"></i>
+                </div>
+
+                <span class="text-warning">
+                  ⭐ {{ member.rating }}
+                </span>
+
+              </div>
+
+              <h5 class="card-title">
+                {{ member.name }}
+              </h5>
+
+              <p class="text-muted">
+                {{ member.title }}
+              </p>
+
+              <hr>
+
+              <p class="mb-2">
+                <strong>Wants to learn:</strong>
+              </p>
+
+              <span class="badge bg-light text-dark">
+                {{ member.wants }}
+              </span>
+
+              <div class="mt-4">
+
+                <a
+                  [routerLink]="['/members', member.id]"
+                  class="btn btn-primary w-100">
+
+                  View Profile
+
+                </a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <div class="text-center py-5">
+
+      <h4>No Members Found</h4>
+
+      <p class="text-muted">
+        No members are offering this skill yet.
+      </p>
+
+    </div>
+
+  }
+
+</div>
